@@ -2,40 +2,69 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zombieland - Supervivencia</title>
-    <style>
-      body {
-        margin: 0;
-        padding: 0;
-        background-color: #111;
-        overflow: hidden;
-        font-family: 'Inter', sans-serif;
-      }
-      #game-container {
-        width: 100vw;
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      #ui-layer {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        color: white;
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Supervivencia zombi en 3D, en el navegador." />
+    <meta name="theme-color" content="#0b1416" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1416'/%3E%3Cpath d='M7 7h18v4L13 21h12v4H7v-4L19 11H7z' fill='%23ffb454'/%3E%3C/svg%3E" />
+    <title>Zombieland</title>
   </head>
   <body>
-    <div id="game-container"></div>
-    <div id="ui-layer">
-      <!-- HUD elements will be handled here or inside Phaser -->
+    <canvas id="game" aria-label="Zombieland"></canvas>
+    <div id="danger" aria-hidden="true"></div>
+    <div id="hud" hidden>
+      <p id="life"><strong></strong><span>vida</span></p>
+      <p id="score"><strong></strong><span>puntos</span><em></em></p>
+      <p id="ask"></p>
+      <p id="power"></p>
+      <p id="chain"></p>
+      <p id="where"><svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M-5-7 7 0-5 7z" /></svg><span></span></p>
+      <p id="gun"><span></span><strong></strong><em></em></p>
+      <p id="note" role="status"></p>
     </div>
+    <section id="story" aria-label="Historia" hidden>
+      <div id="tags" aria-hidden="true"></div>
+      <header>
+        <p id="goal"></p><p id="extra"></p>
+        <p class="state"><span id="turn"></span><span id="alert"></span><i id="alertbar" aria-hidden="true"></i></p>
+      </header>
+      <p id="news" role="status"></p>
+      <footer><div id="squad"></div><div id="acts"></div><button id="endturn" type="button"><kbd>Espacio</kbd><span>Terminar turno</span></button></footer>
+      <div id="tip" hidden></div>
+      <div id="talk" role="dialog" aria-label="Diálogo" hidden><strong id="who"></strong><p id="line"></p><div><button id="next" type="button">Seguir</button><button id="skip" type="button">Saltar</button></div></div>
+    </section>
+    <svg id="aim" viewBox="-50 -50 100 100" aria-hidden="true" hidden>
+      <circle id="ring" r="26" pathLength="1" /><circle r="1.6" class="dot" />
+      <g id="ticks"><path d="M0-7V0" /><path d="M0-7V0" /><path d="M0-7V0" /><path d="M0-7V0" /></g>
+    </svg>
+    <main id="menu">
+      <h1>Zombieland</h1>
+      <p id="lead">Es de noche, llueve y te oyen. Busca a Sam por turnos, sin hacer ruido, o aguanta oleadas a tiros.</p>
+      <div class="go">
+        <button id="tale" class="main" type="button" disabled>Preparando la calle</button>
+        <button id="play" type="button" disabled>Zombis</button>
+        <button id="again" type="button" hidden>Empezar la misión de nuevo</button>
+      </div>
+      <dl id="storykeys" hidden>
+        <div><dt>Clic</dt><dd>mover, golpear, disparar, usar</dd></div>
+        <div><dt>Clic derecho</dt><dd>cancelar</dd></div>
+        <div><dt>Tab</dt><dd>cambiar de persona</dd></div>
+        <div><dt>Espacio</dt><dd>terminar turno</dd></div>
+        <div><dt>W A S D</dt><dd>mover la cámara</dd></div>
+        <div><dt>Q E</dt><dd>girarla</dd></div>
+        <div><dt>Rueda</dt><dd>acercarla</dd></div>
+      </dl>
+      <dl id="keys">
+        <div><dt>W A S D</dt><dd>moverte</dd></div>
+        <div><dt>Mayús</dt><dd>correr</dd></div>
+        <div><dt>Espacio</dt><dd>esquivar</dd></div>
+        <div><dt>Q</dt><dd>golpe rápido</dd></div>
+        <div><dt>Clic</dt><dd>disparar</dd></div>
+        <div><dt>Clic derecho</dt><dd>apuntar</dd></div>
+        <div><dt>R</dt><dd>recargar</dd></div>
+        <div><dt>1 2 3</dt><dd>cambiar de arma</dd></div>
+        <div><dt>E</dt><dd>usar la caja</dd></div>
+      </dl>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

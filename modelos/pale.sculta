@@ -1,0 +1,8 @@
+units("m")
+_a = box(0.16,0.8,0.025) | mat("tabla",color=(0.62,0.47,0.28),roughness=0.9)
+arriba = inst(_a,at=[(-0.72+i*0.24,0,0.1375) for i in range(7)])
+_c = box(1.6,0.1,0.03) | mat("liston",color=(0.45,0.33,0.19),roughness=0.9)
+largueros = inst(_c,at=[(0,-0.35+i*0.35,0.11) for i in range(3)])
+abajo = inst(_c,at=[(0,-0.35+i*0.35,0.015) for i in range(3)])
+_t = box(0.14,0.1,0.065) | mat("taco",color=(0.4,0.29,0.17),roughness=0.9)
+tacos = inst(_t,at=[(-0.73+(i//3)*0.73,-0.35+(i%3)*0.35,0.0625) for i in range(9)])

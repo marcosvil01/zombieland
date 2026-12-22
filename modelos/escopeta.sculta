@@ -1,0 +1,5 @@
+units("m")
+barrel = cyl(0.014,0.56,segs=12,axis=x,at=(0.4,0,0.035)) | add(cyl(0.013,0.46,segs=12,axis=x,at=(0.34,0,0.005))) | mat("acero",color=(0.1,0.105,0.11),metallic=0.8,roughness=0.35)
+receiver = box(0.24,0.042,0.07,at=(0.03,0,0.015)) | bevel(top_rim,0.01) | mat("acero",color=(0.1,0.105,0.11),metallic=0.8,roughness=0.35)
+pump = box(0.17,0.046,0.045,at=(0.33,0,0.002)) | bevel(outer_rim,0.008) | mat("madera",color=(0.22,0.1,0.04),roughness=0.6)
+stock = loft([(0,[(-0.02,-0.03),(0.02,-0.03),(0.02,0.03),(-0.02,0.03)]),(0.3,[(-0.022,-0.075),(0.022,-0.075),(0.022,0.045),(-0.022,0.045)])]) | rot(0,-90,0) | rot(90,0,0) | move(-0.08,0,0.005) | mat("madera",color=(0.22,0.1,0.04),roughness=0.6)

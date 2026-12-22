@@ -1,0 +1,6 @@
+units("m")
+_p = box(0.09,0.09,1.15) | mat("hierro",color=(0.06,0.065,0.07),metallic=0.5,roughness=0.65)
+posts = inst(_p,at=[(-1.45,0,0.57),(0,0,0.57),(1.45,0,0.57)])
+_b = cyl(0.018,0.95,segs=6) | mat("hierro",color=(0.06,0.065,0.07),metallic=0.5,roughness=0.65)
+bars = inst(_b,at=[(-1.3+i*0.145,0,0.55) for i in range(19)])
+rails = box(3,0.05,0.05,at=(0,0,1.0)) | add(box(3,0.05,0.05,at=(0,0,0.16))) | mat("hierro",color=(0.06,0.065,0.07),metallic=0.5,roughness=0.65)

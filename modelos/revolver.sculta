@@ -1,0 +1,6 @@
+units("m")
+canon = cyl(0.019,0.15,segs=10,axis=x,at=(0.165,0,0.045)) | add(box(0.15,0.014,0.016,at=(0.165,0,0.066))) | add(box(0.012,0.014,0.016,at=(0.228,0,0.08))) | mat("niquel",color=(0.62,0.64,0.68),metallic=0.85,roughness=0.3)
+armazon = box(0.12,0.038,0.014,at=(0.035,0,0.079)) | add(box(0.12,0.038,0.014,at=(0.035,0,-0.006))) | add(box(0.028,0.038,0.099,at=(-0.012,0,0.0365))) | add(box(0.016,0.038,0.099,at=(0.098,0,0.0365))) | mat("niquel",color=(0.62,0.64,0.68),metallic=0.85,roughness=0.3)
+tambor = cyl(0.042,0.07,segs=12,axis=x,at=(0.055,0,0.036)) | mat("acero",color=(0.26,0.27,0.3),metallic=0.8,roughness=0.4)
+gatillo = torus(0.022,0.005,segs=10,rings=5,at=(0.04,0,-0.025),rot=(90,0,0)) | mat("acero",color=(0.26,0.27,0.3),metallic=0.8,roughness=0.4)
+cacha = box(0.052,0.048,0.115,at=(-0.012,0,-0.052),rot=(0,20,0)) | bevel(vertical,0.012) | mat("cacha",color=(0.55,0.2,0.1),roughness=0.55)

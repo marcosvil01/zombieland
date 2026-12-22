@@ -1,0 +1,5 @@
+units("m")
+base = cone(0.2,0.12,0.5,segs=10,at=(0,0,0.25)) | mat("hierro",color=(0.05,0.055,0.06),metallic=0.6,roughness=0.6)
+pole = tube([(0,0,0.3),(0,0,4.4),(0,-0.25,4.85),(0,-0.8,5.05),(0,-1.5,5.05)],r=0.055) | mat("hierro",color=(0.05,0.055,0.06),metallic=0.6,roughness=0.6)
+head = box(0.3,0.75,0.12,at=(0,-1.7,5.05)) | bevel(vertical,0.05) | mat("hierro",color=(0.05,0.055,0.06),metallic=0.6,roughness=0.6)
+lamp = box(0.22,0.6,0.05,at=(0,-1.7,4.97)) | mat("bombilla",color=(1,0.75,0.4),emissive=(1,0.62,0.25))
