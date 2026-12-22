@@ -107,7 +107,6 @@ function setState(s: typeof state) {
   if (tactic) story.hide(!on);
   $('keys').hidden = tactic && s !== 'menu'; $('storykeys').hidden = !tactic || s === 'menu';
   tale.textContent = s === 'menu' ? (savedRun(CRUCE) ? 'Seguir la historia' : 'Historia') : 'Salir al menú';
-  tale.classList.toggle('main', s === 'menu'); play.classList.toggle('main', s !== 'menu');
   again.hidden = !(tactic && s === 'pause');
   if (on) { sound.start(); controls.clear(); (document.activeElement as HTMLElement | null)?.blur(); return; }
   if (s === 'pause') { sound.pause(); lead.textContent = 'En pausa.'; play.textContent = 'Seguir'; }
@@ -118,7 +117,7 @@ function setState(s: typeof state) {
     lead.textContent = `Has aguantado ${m ? `${m} min y ` : ''}${r} s y has tumbado a ${me.kills}.${sim.wave ? ` Llegaste a la oleada ${sim.wave}.` : ''}`;
     play.textContent = 'Volver a salir';
   }
-  (s === 'menu' ? tale : play).focus();
+  play.focus();
 }
 function startStory(resume: boolean) { clearGame(); boxView.hide(); mode = 'story'; setState('play'); story.begin(CRUCE, resume); }
 play.addEventListener('click', () => {
